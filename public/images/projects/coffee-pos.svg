@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#201a19"/><stop offset="1" stop-color="#493125"/></linearGradient><linearGradient id="cup" x2="0" y2="1"><stop stop-color="#f5d6a8"/><stop offset="1" stop-color="#bd8051"/></linearGradient></defs>
+  <rect width="960" height="540" fill="url(#bg)"/><rect x="70" y="46" width="820" height="448" rx="24" fill="#fffaf4"/>
+  <path d="M94 46h772a24 24 0 0 1 24 24v44H70V70a24 24 0 0 1 24-24Z" fill="#f4ece2"/>
+  <circle cx="105" cy="82" r="7" fill="#fb7185"/><circle cx="129" cy="82" r="7" fill="#fbbf24"/><circle cx="153" cy="82" r="7" fill="#34d399"/>
+  <text x="480" y="89" fill="#4a3024" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">COFFEE POS · ILLUSTRATIVE PREVIEW</text>
+  <rect x="96" y="137" width="190" height="330" rx="16" fill="#3b2b25"/><text x="122" y="176" fill="#f6dfc4" font-family="Arial,sans-serif" font-size="21" font-weight="700">Brew House</text>
+  <text x="122" y="224" fill="#d2b69a" font-family="Arial,sans-serif" font-size="16">Overview</text><text x="122" y="264" fill="#d2b69a" font-family="Arial,sans-serif" font-size="16">New order</text><text x="122" y="304" fill="#d2b69a" font-family="Arial,sans-serif" font-size="16">Products</text>
+  <text x="322" y="171" fill="#392820" font-family="Arial,sans-serif" font-size="26" font-weight="700">Point of sale</text><text x="322" y="199" fill="#958475" font-family="Arial,sans-serif" font-size="15">Today’s menu and current order</text>
+  <rect x="322" y="222" width="150" height="144" rx="15" fill="#f1e4d7"/><circle cx="397" cy="282" r="36" fill="url(#cup)"/><path d="M433 276h14a15 15 0 0 1 0 30h-14" fill="none" stroke="#bd8051" stroke-width="8"/><text x="347" y="346" fill="#49352a" font-family="Arial,sans-serif" font-size="14">Caramel latte</text>
+  <rect x="490" y="222" width="150" height="144" rx="15" fill="#f7eee3"/><circle cx="565" cy="282" r="36" fill="#704a34"/><circle cx="565" cy="282" r="24" fill="#e3c39c"/><text x="515" y="346" fill="#49352a" font-family="Arial,sans-serif" font-size="14">Espresso</text>
+  <rect x="658" y="222" width="196" height="245" rx="15" fill="#f7eee3"/><text x="682" y="259" fill="#49352a" font-family="Arial,sans-serif" font-size="17" font-weight="700">Current order</text><text x="682" y="302" fill="#827466" font-family="Arial,sans-serif" font-size="14">Caramel latte</text><text x="682" y="331" fill="#49352a" font-family="Arial,sans-serif" font-size="16">Rp 32.000</text><rect x="682" y="390" width="148" height="44" rx="12" fill="#9e6843"/><text x="756" y="418" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Checkout</text>
+  <text x="846" y="472" fill="#958475" font-family="Arial,sans-serif" font-size="13" text-anchor="end">Illustrative interface</text>
+</svg>

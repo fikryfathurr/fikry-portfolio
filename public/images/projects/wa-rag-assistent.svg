@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e3f6eb"/><stop offset="1" stop-color="#d8e9e5"/></linearGradient></defs>
+  <rect width="960" height="540" fill="url(#bg)"/><rect x="100" y="42" width="760" height="456" rx="26" fill="#fafdfb"/>
+  <path d="M126 42h708a26 26 0 0 1 26 26v54H100V68a26 26 0 0 1 26-26Z" fill="#eaf5ee"/>
+  <circle cx="143" cy="86" r="7" fill="#fb7185"/><circle cx="167" cy="86" r="7" fill="#fbbf24"/><circle cx="191" cy="86" r="7" fill="#34d399"/>
+  <text x="480" y="93" fill="#2b4d3e" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">WHATSAPP RAG ASSISTANT · ILLUSTRATIVE PREVIEW</text>
+  <rect x="132" y="144" width="696" height="316" rx="18" fill="#f1f7f1"/>
+  <rect x="160" y="170" width="300" height="68" rx="16" fill="#fff"/><text x="183" y="198" fill="#496253" font-family="Arial,sans-serif" font-size="15">Hi! How can I help you today?</text><text x="183" y="222" fill="#90a398" font-family="Arial,sans-serif" font-size="12">Assistant · 10:42</text>
+  <rect x="436" y="255" width="354" height="72" rx="16" fill="#d8f1df"/><text x="461" y="284" fill="#355744" font-family="Arial,sans-serif" font-size="15">Can you summarize the document?</text><text x="461" y="309" fill="#789681" font-family="Arial,sans-serif" font-size="12">You · 10:43</text>
+  <rect x="160" y="344" width="464" height="84" rx="16" fill="#fff"/><text x="183" y="375" fill="#496253" font-family="Arial,sans-serif" font-size="15">Here are the key points from your</text><text x="183" y="399" fill="#496253" font-family="Arial,sans-serif" font-size="15">knowledge base, with source references.</text><text x="183" y="419" fill="#90a398" font-family="Arial,sans-serif" font-size="12">Assistant · 10:43</text>
+  <rect x="650" y="358" width="140" height="46" rx="12" fill="#28875a"/><text x="720" y="387" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Ask assistant</text>
+  <text x="826" y="478" fill="#789681" font-family="Arial,sans-serif" font-size="13" text-anchor="end">Illustrative interface</text>
+</svg>

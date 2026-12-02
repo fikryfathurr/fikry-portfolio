@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7e8e2"/><stop offset="1" stop-color="#e7dce9"/></linearGradient><linearGradient id="look" x2="0" y2="1"><stop stop-color="#f4bca1"/><stop offset="1" stop-color="#bd7882"/></linearGradient></defs>
+  <rect width="960" height="540" fill="url(#bg)"/><rect x="66" y="44" width="828" height="452" rx="24" fill="#fffdfb"/>
+  <path d="M90 44h780a24 24 0 0 1 24 24v46H66V68a24 24 0 0 1 24-24Z" fill="#fbf3ef"/>
+  <circle cx="101" cy="81" r="7" fill="#fb7185"/><circle cx="125" cy="81" r="7" fill="#fbbf24"/><circle cx="149" cy="81" r="7" fill="#34d399"/>
+  <text x="480" y="89" fill="#4a353d" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">WARDROBE · ILLUSTRATIVE PREVIEW</text>
+  <text x="110" y="159" fill="#382b31" font-family="Arial,sans-serif" font-size="28" font-weight="700">Find your everyday look</text><text x="110" y="188" fill="#98858b" font-family="Arial,sans-serif" font-size="15">Curated pieces for a wardrobe that feels like you.</text>
+  <rect x="110" y="220" width="204" height="225" rx="16" fill="#f3e2dc"/><path d="m170 280 42-26 42 26 24 35-29 16-14-17v95h-47v-95l-14 17-29-16z" fill="#d98688"/><text x="132" y="425" fill="#503c42" font-family="Arial,sans-serif" font-size="15">Soft knit · Rose</text>
+  <rect x="336" y="220" width="204" height="225" rx="16" fill="#e9e3ed"/><path d="m397 279 41-24 41 24 25 34-28 18-15-16v94h-47v-94l-15 16-28-18z" fill="#81708c"/><text x="358" y="425" fill="#503c42" font-family="Arial,sans-serif" font-size="15">Relaxed layer · Plum</text>
+  <rect x="562" y="220" width="204" height="225" rx="16" fill="#ede6db"/><path d="m622 278 42-24 42 24 24 36-29 17-14-17v95h-47v-95l-14 17-29-17z" fill="#b89b72"/><text x="584" y="425" fill="#503c42" font-family="Arial,sans-serif" font-size="15">Classic shirt · Sand</text>
+  <rect x="788" y="220" width="70" height="225" rx="16" fill="#f7f0ed"/><text x="823" y="267" fill="#7d626d" font-family="Arial,sans-serif" font-size="23" text-anchor="middle">♡</text><text x="844" y="474" fill="#98858b" font-family="Arial,sans-serif" font-size="13" text-anchor="end">Illustrative interface</text>
+</svg>

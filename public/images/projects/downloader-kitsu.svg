@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#1b1738"/>
+      <stop offset="1" stop-color="#412750"/>
+    </linearGradient>
+    <linearGradient id="bar" x2="1">
+      <stop stop-color="#8d68ff"/>
+      <stop offset="1" stop-color="#e17dab"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect x="112" y="52" width="736" height="436" rx="24" fill="#151426" stroke="#8c7caa" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M136 52h688a24 24 0 0 1 24 24v45H112V76a24 24 0 0 1 24-24Z" fill="#252039"/>
+  <circle cx="143" cy="88" r="7" fill="#ff788a"/>
+  <circle cx="167" cy="88" r="7" fill="#ffc76c"/>
+  <circle cx="191" cy="88" r="7" fill="#70d7b1"/>
+  <text x="480" y="96" fill="#f3eafa" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">DOWNLOADER-KITSU · ILLUSTRATIVE PREVIEW</text>
+  <text x="157" y="166" fill="#f3eafa" font-family="Arial,sans-serif" font-size="25" font-weight="700">Download queue</text>
+  <rect x="157" y="190" width="656" height="78" rx="14" fill="#29243e"/>
+  <circle cx="198" cy="229" r="21" fill="url(#bar)"/>
+  <path d="M198 216v19m-8-7 8 8 8-8" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="236" y="222" fill="#f3eafa" font-family="Arial,sans-serif" font-size="17">Kitsu library item</text>
+  <text x="236" y="246" fill="#b9aecb" font-family="Arial,sans-serif" font-size="14">Ready to process</text>
+  <rect x="157" y="286" width="656" height="78" rx="14" fill="#29243e"/>
+  <circle cx="198" cy="325" r="21" fill="#7057c8"/>
+  <path d="M188 325h20" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+  <text x="236" y="318" fill="#f3eafa" font-family="Arial,sans-serif" font-size="17">Transfer progress</text>
+  <text x="236" y="342" fill="#b9aecb" font-family="Arial,sans-serif" font-size="14">Illustrative interface</text>
+  <rect x="157" y="398" width="656" height="12" rx="6" fill="#38314e"/>
+  <rect x="157" y="398" width="407" height="12" rx="6" fill="url(#bar)"/>
+  <text x="157" y="450" fill="#d3c8e3" font-family="Arial,sans-serif" font-size="14">Python project preview</text>
+  <text x="813" y="450" fill="#a99bbf" font-family="Arial,sans-serif" font-size="14" text-anchor="end">Preview illustration</text>
+</svg>
