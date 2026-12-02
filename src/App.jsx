@@ -6,15 +6,19 @@ import Education from "./components/sections/Education.jsx";
 import Experience from "./components/sections/Experience.jsx";
 import Hero from "./components/sections/Hero.jsx";
 import Portfolio from "./components/sections/Portfolio.jsx";
+import Technologies from "./components/sections/Technologies.jsx";
+import TechnologiesPage from "./components/sections/TechnologiesPage.jsx";
 import BackgroundOrbs from "./components/layout/BackgroundOrbs.jsx";
 import Footer from "./components/layout/Footer.jsx";
 import Navbar from "./components/layout/Navbar.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
+import useLiquidGlass from "./hooks/useLiquidGlass.js";
 import useScrollReveal from "./hooks/useScrollReveal.js";
 
 export default function App() {
   const { language, content } = useLanguage();
   useScrollReveal();
+  useLiquidGlass();
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -41,14 +45,33 @@ export default function App() {
     };
   }, []);
 
-  if (window.location.pathname.replace(/\/+$/, "") === "/portfolio") {
+  const currentPath = window.location.pathname.replace(/\/+$/, "");
+
+  if (currentPath === "/technologies") {
     return (
       <>
         <BackgroundOrbs />
         <header className="portfolio-page-header">
           <div className="wrap">
             <a className="wordmark" href="/#home">fikry<span>.</span></a>
-            <a className="portfolio-back-link" href="/#home">← {content.portfolio.backToPortfolio}</a>
+          </div>
+        </header>
+        <main className="portfolio-page technology-page">
+          <TechnologiesPage />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (currentPath === "/portfolio") {
+    return (
+      <>
+        <BackgroundOrbs />
+        <header className="portfolio-page-header">
+          <div className="wrap">
+            <a className="btn portfolio-back-btn" href="/#portfolio">← {content.portfolio.backToPortfolio}</a>
+            <a className="wordmark" href="/#home">fikry<span>.</span></a>
           </div>
         </header>
         <main className="portfolio-page">
@@ -67,6 +90,7 @@ export default function App() {
         <Hero />
         <About />
         <Portfolio />
+        <Technologies />
         <Experience />
         <Education />
         <Certificates />

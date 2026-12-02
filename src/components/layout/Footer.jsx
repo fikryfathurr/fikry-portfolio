@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-inner">
-        <span>© {new Date().getFullYear()} Fikry Fathurrahman. {content.footer.location}</span>
+        <span>© {new Date().getFullYear()} Fikry F. {content.footer.location}</span>
         <a href="#home">{content.footer.backTop} ↑</a>
       </div>
     </footer>

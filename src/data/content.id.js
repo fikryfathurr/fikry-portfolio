@@ -1,5 +1,5 @@
 export default {
-  title: "Fikry Fathurrahman — Portofolio IT",
+  title: "Fikry F — Portofolio IT",
   nav: [
     ["home", "Beranda"],
     ["about", "Tentang"],
@@ -15,19 +15,16 @@ export default {
   hero: {
     badge: "Terbuka untuk peluang kerja dan magang",
     hello: "Halo, saya",
-    name: "Fikry Fathurrahman",
+    name: "Fikry F",
     role: "Mahasiswa S1 Teknik Informatika, IT Support, dan Developer",
     tagline: "Berlatar belakang jaringan komputer, kini mengembangkan aplikasi web dan mobile. Berpengalaman dalam dukungan IT, administrasi, dan kepemimpinan organisasi mahasiswa.",
     hire: "Hubungi saya",
     projects: "Lihat proyek",
     chips: ["S1 Teknik Informatika", "Pemakalah ICoBAC 2025", "Magang: Sangat Baik"],
   },
-  stats: ["pengalaman magang", "peran organisasi", "sertifikat"],
   about: {
     eyebrow: "Tentang saya",
     showTechnologyIcons: "Lihat semua teknologi",
-    hideTechnologyIcons: "Tutup daftar teknologi",
-    technologyScrollHint: "Ikon bergerak dan berputar tanpa henti.",
     blocks: [
       {
         title: "Mahasiswa Informatika & IT Support",
@@ -75,7 +72,7 @@ export default {
       {
         title: "Mari terhubung",
         paragraphs: [
-          "Saya terbuka untuk berdiskusi tentang peluang kerja, magang, dan kolaborasi proyek. Hubungi saya melalui email atau kunjungi GitHub.",
+          "Saya terbuka untuk berdiskusi tentang peluang kerja, magang, dan kolaborasi proyek. Hubungi saya melalui email atau Instagram.",
         ],
         links: [
           ["Email", "mailto:fikryfathurr203@gmail.com", "email"],
@@ -86,11 +83,16 @@ export default {
   },
   portfolio: {
     title: "Proyek pilihan",
-    description: "Empat proyek pilihan yang paling mewakili karya dan kolaborasi saya.",
+    description: "Proyek dan kolaborasi saya — klik kartu untuk melihat pratinjau aplikasi dan deskripsi lengkap.",
     allTitle: "Semua proyek",
     allDescription: "Jelajahi seluruh proyek dan saring berdasarkan bahasa pemrograman.",
     showAll: "Lihat semua proyek",
-    backToPortfolio: "Kembali ke beranda",
+    viewDetails: "Lihat rincian",
+    closeDetails: "Tutup rincian proyek",
+    moreTitle: "Dan proyek lainnya",
+    moreDescription: "Lihat semua karya dan eksplorasi proyek saya.",
+    backToPortfolio: "Kembali ke proyek",
+    backToTechnologies: "Kembali ke tentang saya",
     all: "Semua",
     note: "Lihat semua repositori di ",
     noteLink: "GitHub",
@@ -185,8 +187,19 @@ export default {
   certificates: {
     title: "Sertifikat dan bukti pengalaman",
     description: "Dokumen resmi yang mendukung pengalaman di atas.",
-    zoom: "Klik gambar untuk memperbesar.",
+    zoom: "Klik sertifikat untuk melihat semua foto dan rincian lengkap.",
     preview: "Pratinjau sertifikat",
+    viewDetails: "Lihat rincian",
+    closeDetails: "Tutup rincian sertifikat",
+    photosLabel: (count) => `${count} foto`,
+    badges: {
+      title: "Google Cloud Skill Badges",
+      summary: "8 skill badge dan completion badge Google Cloud yang diraih pada April–Juni 2025.",
+      description: "Delapan skill badge dan completion badge Google Cloud yang diraih pada April–Juni 2025, mencakup dasar cloud, jaringan, keamanan, load balancing Compute Engine, lingkungan pengembangan aplikasi, dan persiapan data ML.",
+      alt: "Pratinjau delapan Google Cloud Skill Badges milik Fikry F",
+      action: "Buka Google Cloud Skills",
+      url: "https://www.skills.google/profile/badges?credential_type=skill_badge",
+    },
   },
   contact: {
     title: "Mari berkolaborasi",
@@ -194,6 +207,7 @@ export default {
     email: "Kirim email",
     instagram: "Instagram · f.ily__",
     github: "Lihat GitHub",
+    socialLabel: "Tautan sosial",
   },
   footer: { location: "Bandung, Indonesia.", backTop: "Kembali ke atas" },
 };

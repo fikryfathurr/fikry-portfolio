@@ -1,4 +1,5 @@
-import { useId, useState } from "react";
+import { useRef } from "react";
+import useHorizontalDragScroll from "../../hooks/useHorizontalDragScroll.js";
 
 const icons = {
   Java: "/images/technologies/java.svg",
@@ -26,44 +27,43 @@ const icons = {
   "Google Cloud": "/images/technologies/google-cloud.svg",
 };
 
-export default function TechnologyIcons({ items, label, showLabel, hideLabel, scrollHint }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const listId = useId();
+export default function TechnologyIcons({ items, label, showLabel, standalone = false }) {
+  const marqueeRef = useRef(null);
+  useHorizontalDragScroll(marqueeRef, { speed: 40, pauseOnHover: false });
+
+  if (!standalone) {
+    return (
+      <div className="technology-stack">
+        <a className="btn technology-toggle" href="#technologies">
+          <span>{showLabel}</span>
+          <span className="technology-toggle-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <div className="technology-stack">
-      <button
-        className="btn technology-toggle"
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={listId}
-        onClick={() => setIsOpen((open) => !open)}
-      >
-        <span>{isOpen ? hideLabel : showLabel}</span>
-        <span className="technology-toggle-icon" aria-hidden="true">{isOpen ? "−" : "+"}</span>
-      </button>
-      <div className="technology-panel" id={listId} hidden={!isOpen}>
-        <div className="technology-marquee" role="group" aria-label={label}>
-          <div className="technology-marquee-track">
-            {[false, true].map((isDuplicate) => (
-              <ul
-                className="technology-icons"
-                key={isDuplicate ? "duplicate" : "original"}
-                aria-hidden={isDuplicate || undefined}
-              >
-                {items.map((name) => (
-                  <li className="technology-item" key={name} title={name}>
-                    <span className="technology-icon" aria-hidden="true">
-                      <img src={icons[name]} alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <span className="technology-name">{name}</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
+    <div className="technology-stack technology-stack-standalone">
+      <div className="technology-marquee" id="technology-icons" ref={marqueeRef} role="group" aria-label={label}>
+        <div className="technology-marquee-track">
+          {[false, true].map((isDuplicate) => (
+            <ul
+              className="technology-icons"
+              key={isDuplicate ? "duplicate" : "original"}
+              aria-hidden={isDuplicate || undefined}
+              inert={isDuplicate ? "" : undefined}
+            >
+              {items.map((name) => (
+                <li className="technology-item" key={name} title={name}>
+                  <span className="technology-icon" aria-hidden="true">
+                    <img src={icons[name]} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="technology-name">{name}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
-        <p className="technology-scroll-hint">{scrollHint}</p>
       </div>
     </div>
   );

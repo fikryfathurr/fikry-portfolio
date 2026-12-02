@@ -6,6 +6,10 @@ export default [
       id: "Praktik Kerja Lapangan, Patopo Studios",
       en: "Internship, Patopo Studios",
     },
+    summary: {
+      id: "Praktik kerja lapangan di Patopo Studios (Jul–Des 2025) dengan predikat Sangat Baik.",
+      en: "Internship at Patopo Studios (Jul–Dec 2025) with a Very Good rating.",
+    },
     alt: {
       id: "Sertifikat dan rincian nilai praktik kerja lapangan di Patopo Studios",
       en: "Certificate and score breakdown for the internship at Patopo Studios",
@@ -25,9 +29,13 @@ export default [
     id: "cert-icobac",
     images: ["/images/certs/icobac.jpg"],
     title: { id: "Pemakalah, ICoBAC 2025", en: "Presenter, ICoBAC 2025" },
+    summary: {
+      id: "Pemakalah pada konferensi internasional ICoBAC 2025 di Universitas Sangga Buana YPKP.",
+      en: "Presenter at the ICoBAC 2025 international conference at Universitas Sangga Buana YPKP.",
+    },
     alt: {
-      id: "Sertifikat pemakalah ICoBAC 2025 atas nama Fikry Fathurrahman",
-      en: "ICoBAC 2025 presenter certificate awarded to Fikry Fathurrahman",
+      id: "Sertifikat pemakalah ICoBAC 2025 atas nama Fikry F",
+      en: "ICoBAC 2025 presenter certificate awarded to Fikry F",
     },
     paragraphs: [
       {
@@ -47,6 +55,10 @@ export default [
       id: "Praktik Kerja Lapangan, Politeknik STIA LAN Bandung",
       en: "Internship, Politeknik STIA LAN Bandung",
     },
+    summary: {
+      id: "Praktik kerja lapangan di Politeknik STIA LAN Bandung (Apr–Jun 2022).",
+      en: "Internship at Politeknik STIA LAN Bandung (Apr–Jun 2022).",
+    },
     alt: {
       id: "Sertifikat praktik kerja lapangan di Politeknik STIA LAN Bandung",
       en: "Internship certificate from Politeknik STIA LAN Bandung",
@@ -59,6 +71,32 @@ export default [
       {
         id: "Sertifikat nomor 3153/STIA.2.1/HMS.06, diterbitkan di Bandung pada 1 Juli 2022 dan ditandatangani oleh Direktur, Joni Dawud, DEA.",
         en: "Certificate no. 3153/STIA.2.1/HMS.06, issued in Bandung on 1 July 2022 and signed by the Director, Joni Dawud, DEA.",
+      },
+    ],
+  },
+  {
+    id: "cert-bnsp-tkj",
+    images: ["/images/certs/bnsp-tkj.jpg"],
+    title: {
+      id: "Sertifikat Kompetensi BNSP — Teknik Komputer dan Jaringan",
+      en: "BNSP Competency Certificate — Computer and Network Engineering",
+    },
+    summary: {
+      id: "Daftar 13 unit kompetensi Teknik Komputer dan Jaringan dari LSP SMK PU Negeri Bandung (Mei 2023).",
+      en: "List of 13 Computer and Network Engineering competency units from LSP SMK PU Negeri Bandung (May 2023).",
+    },
+    alt: {
+      id: "Daftar Unit Kompetensi Sertifikat BNSP Teknik Komputer dan Jaringan atas nama Fikry F",
+      en: "List of Competency Units for the BNSP Computer and Network Engineering Certificate awarded to Fikry F",
+    },
+    paragraphs: [
+      {
+        id: "Daftar 13 unit kompetensi pada bidang Teknik Komputer dan Jaringan, mencakup pengumpulan kebutuhan teknis dan peralatan jaringan, perancangan topologi dan pengalamatan jaringan, pemasangan kabel dan jaringan nirkabel, konfigurasi switch dan routing, pemantauan keamanan jaringan, hingga penggantian perangkat jaringan.",
+        en: "List of 13 competency units in Computer and Network Engineering, covering technical requirements and equipment data collection, network topology and addressing design, cabling and wireless installation, switch and routing configuration, network security monitoring, and device replacement.",
+      },
+      {
+        id: "Diterbitkan di Bandung, 5 Mei 2023 atas nama Badan Nasional Sertifikasi Profesi (BNSP) oleh Lembaga Sertifikasi Profesi SMK PU Negeri Bandung Provinsi Jawa Barat, ditandatangani oleh R. Arief Ferdiansyah Praja, S.Pd. (Kepala Bidang Sertifikasi).",
+        en: "Issued in Bandung on 5 May 2023 on behalf of the National Professional Certification Agency (BNSP) by the Professional Certification Body of SMK PU Negeri Bandung, West Java, signed by R. Arief Ferdiansyah Praja, S.Pd. (Head of Certification).",
       },
     ],
   },

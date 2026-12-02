@@ -1,5 +1,5 @@
 export default {
-  title: "Fikry Fathurrahman — IT Portfolio",
+  title: "Fikry F — IT Portfolio",
   nav: [
     ["home", "Home"],
     ["about", "About"],
@@ -15,19 +15,16 @@ export default {
   hero: {
     badge: "Open to work and internship opportunities",
     hello: "Hi, I'm",
-    name: "Fikry Fathurrahman",
+    name: "Fikry F",
     role: "Informatics Engineering student, IT Support, and Developer",
     tagline: "A networking background turned application developer, building web and mobile solutions with hands-on experience in IT support, administration, and student leadership.",
     hire: "Contact me",
     projects: "View projects",
     chips: ["B.Sc. Informatics Engineering", "ICoBAC 2025 Presenter", "Internship: Very Good"],
   },
-  stats: ["internships", "organization roles", "certificates"],
   about: {
     eyebrow: "About me",
     showTechnologyIcons: "View all technologies",
-    hideTechnologyIcons: "Hide technology list",
-    technologyScrollHint: "Icons glide in a continuous loop.",
     blocks: [
       {
         title: "Informatics Student & IT Support",
@@ -75,7 +72,7 @@ export default {
       {
         title: "Let's Connect",
         paragraphs: [
-          "I am open to discussing job and internship opportunities or project collaborations. Reach me by email or visit my GitHub.",
+          "I am open to discussing job and internship opportunities or project collaborations. Reach me by email or Instagram.",
         ],
         links: [
           ["Email", "mailto:fikryfathurr203@gmail.com", "email"],
@@ -86,11 +83,16 @@ export default {
   },
   portfolio: {
     title: "Selected projects",
-    description: "Four selected projects that best represent my work and collaborations.",
+    description: "Projects and collaborations — click any project to view its screenshot and full description.",
     allTitle: "All projects",
     allDescription: "Explore all projects and filter them by programming language.",
-    showAll: "Show all projects",
-    backToPortfolio: "Back to home",
+    showAll: "View all projects",
+    viewDetails: "View details",
+    closeDetails: "Close project details",
+    moreTitle: "And more",
+    moreDescription: "Explore all my work and project experiments.",
+    backToPortfolio: "Back to projects",
+    backToTechnologies: "Back to about me",
     all: "All",
     note: "See all repositories on ",
     noteLink: "GitHub",
@@ -185,8 +187,19 @@ export default {
   certificates: {
     title: "Certificates and proof of experience",
     description: "Official documents supporting the experience above.",
-    zoom: "Click an image to enlarge.",
+    zoom: "Click a certificate to view all photos and full details.",
     preview: "Certificate preview",
+    viewDetails: "View details",
+    closeDetails: "Close certificate details",
+    photosLabel: (count) => `${count} photos`,
+    badges: {
+      title: "Google Cloud Skill Badges",
+      summary: "8 Google Cloud skill and completion badges earned in April–June 2025.",
+      description: "Eight Google Cloud skill and completion badges earned in April–June 2025, covering cloud fundamentals, networking, security, Compute Engine load balancing, app dev environments, and ML data preparation.",
+      alt: "Preview of eight Google Cloud Skill Badges earned by Fikry F",
+      action: "Open Google Cloud Skills",
+      url: "https://www.skills.google/profile/badges?credential_type=skill_badge",
+    },
   },
   contact: {
     title: "Let's work together",
@@ -194,6 +207,7 @@ export default {
     email: "Send email",
     instagram: "Instagram · f.ily__",
     github: "View GitHub",
+    socialLabel: "Social links",
   },
   footer: { location: "Bandung, Indonesia.", backTop: "Back to top" },
 };
