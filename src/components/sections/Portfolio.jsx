@@ -6,6 +6,7 @@ import GlassCard from "../ui/GlassCard.jsx";
 
 const languageIcons = {
   Blade: "/images/technologies/laravel.svg",
+  JavaScript: "/images/technologies/javascript.svg",
   Python: "/images/technologies/python.svg",
   HTML: "/images/technologies/html5.svg",
   PHP: "/images/technologies/php.svg",

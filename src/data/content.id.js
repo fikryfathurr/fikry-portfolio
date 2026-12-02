@@ -101,6 +101,7 @@ export default {
     livePreview: "Buka web preview",
     sourceCode: "Lihat source code",
     descriptions: {
+      "laundryflow-kiosk": "LaundryFlow POS — aplikasi kasir dan manajemen laundry dalam mode kiosk fullscreen untuk desktop dan Android, dibangun dengan Electron, React, Vite, dan SQLite.",
       "pabrik-laravel": "PabrikPro — sistem manajemen pabrik berbasis Laravel dengan panel admin, modul inventori dan produksi, serta API untuk aplikasi mobile. Dikerjakan bersama PT CTE.",
       "media_keyframe": "Proyek aplikasi Keyframe untuk Linux, dikembangkan dalam kolaborasi bersama Patopo.",
       "downloader-kitsu": "Utilitas Python Downloader-Kitsu, dikembangkan dalam kolaborasi bersama Patopo.",

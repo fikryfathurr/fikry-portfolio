@@ -3,6 +3,7 @@ export const githubProfileUrl = `https://github.com/${githubUsername}`;
 export const githubRepositoriesUrl = `${githubProfileUrl}?tab=repositories`;
 
 export const projects = [
+  { name: "laundryflow-kiosk", language: "JavaScript", featured: true, preview: { image: "/images/projects/laundryflow-kiosk.png", illustrative: false } },
   { name: "pabrik-laravel", language: "Blade", featured: true, homepage: "", preview: { image: "/images/projects/pabrik-dashboard.jpeg", illustrative: false } },
   { name: "media_keyframe", language: "Python", featured: true, preview: { image: "/images/projects/keyframe-linux.svg", illustrative: true } },
   { name: "Downloader-Kitsu", language: "Python", featured: true, preview: { image: "/images/projects/downloader-kitsu.svg", illustrative: true } },

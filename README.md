@@ -9,6 +9,7 @@ https://myportfolio-seven-blond.vercel.app/
 
 | Proyek | Teknologi | Web Preview | Source Code |
 | --- | --- | --- | --- |
+| laundryflow-kiosk | JavaScript / Electron / React / SQLite | Belum tersedia | [GitHub](https://github.com/fikryfathurr/laundryflow-kiosk) |
 | pabrik-laravel | Blade / Laravel | Belum tersedia | [GitHub](https://github.com/fikryfathurr/pabrik-laravel) |
 | media_keyframe | Python | Belum tersedia | [GitHub](https://github.com/fikryfathurr/media_keyframe) |
 | Downloader-Kitsu | Python | Belum tersedia | [GitHub](https://github.com/fikryfathurr/Downloader-Kitsu) |
