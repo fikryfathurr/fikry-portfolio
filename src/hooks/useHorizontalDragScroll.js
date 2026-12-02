@@ -1,9 +1,24 @@
 import { useEffect } from "react";
 
-/**
- * Drives a seamless infinite horizontal marquee while supporting manual mouse drag,
- * mobile touch swiping, and trackpad horizontal scrolling without getting stuck on focus.
- */
+export function wrapMarqueePosition(value, halfWidth) {
+  if (halfWidth <= 0) return 0;
+  const wrapped = value % halfWidth;
+  return wrapped < 0 ? wrapped + halfWidth : wrapped;
+}
+
+export function shouldRunMarqueeAnimation({
+  isVisible,
+  paused,
+  interacting,
+  canScroll,
+}) {
+  return isVisible && !paused && !interacting && canScroll;
+}
+
+export function getMarqueeSpeed(speed, reducedMotion) {
+  return reducedMotion ? speed * 0.55 : speed;
+}
+
 export default function useHorizontalDragScroll(
   ref,
   { speed = 44, pauseOnHover = false, paused = false } = {},
@@ -15,41 +30,69 @@ export default function useHorizontalDragScroll(
     const track = container.firstElementChild;
     if (!track) return undefined;
 
-    const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches ?? false;
-    let pos = container.scrollLeft || 0;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let halfWidth = 0;
+    let viewportWidth = 0;
+    let pos = 0;
+    let isVisible = false;
     let isDragging = false;
     let isTouching = false;
+    let isHovered = false;
     let didDrag = false;
     let startX = 0;
     let startScrollLeft = 0;
     let touchResumeTimer = 0;
     let frameId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
 
-    function getHalfWidth() {
-      return track.scrollWidth / 2;
+    function measure() {
+      halfWidth = track.scrollWidth / 2;
+      viewportWidth = container.clientWidth;
+      pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
     }
 
-    function wrapPosition(value, halfWidth) {
-      if (halfWidth <= 0) return 0;
-      let wrapped = value % halfWidth;
-      if (wrapped < 0) wrapped += halfWidth;
-      return wrapped;
+    function canAnimate() {
+      return shouldRunMarqueeAnimation({
+        isVisible,
+        paused,
+        interacting:
+          isDragging ||
+          isTouching ||
+          (pauseOnHover && canHover && isHovered),
+        canScroll: halfWidth > viewportWidth,
+      });
+    }
+
+    function stopAnimation() {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+      lastTime = 0;
     }
 
     function tick(now) {
+      frameId = 0;
+      if (!canAnimate()) return;
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-
-      const halfWidth = getHalfWidth();
-      const hovered = pauseOnHover && canHover && container.matches(":hover");
-
-      if (halfWidth > container.clientWidth && !paused && !isDragging && !isTouching && !hovered) {
-        pos = wrapPosition(pos + speed * dt, halfWidth);
-        container.scrollLeft = pos;
-      }
-
+      pos = wrapMarqueePosition(
+        pos + getMarqueeSpeed(speed, reducedMotion.matches) * dt,
+        halfWidth,
+      );
+      container.scrollLeft = pos;
       frameId = requestAnimationFrame(tick);
+    }
+
+    function updateAnimation() {
+      if (!canAnimate()) {
+        stopAnimation();
+        return;
+      }
+      if (!frameId) {
+        lastTime = performance.now();
+        frameId = requestAnimationFrame(tick);
+      }
     }
 
     function onPointerDown(event) {
@@ -58,6 +101,7 @@ export default function useHorizontalDragScroll(
       didDrag = false;
       startX = event.clientX;
       startScrollLeft = container.scrollLeft;
+      updateAnimation();
     }
 
     function onPointerMove(event) {
@@ -68,10 +112,8 @@ export default function useHorizontalDragScroll(
         container.classList.add("is-dragging");
       }
       if (didDrag) {
-        const halfWidth = getHalfWidth();
-        const next = wrapPosition(startScrollLeft - deltaX, halfWidth);
-        pos = next;
-        container.scrollLeft = next;
+        pos = wrapMarqueePosition(startScrollLeft - deltaX, halfWidth);
+        container.scrollLeft = pos;
       }
     }
 
@@ -79,36 +121,45 @@ export default function useHorizontalDragScroll(
       if (!isDragging) return;
       isDragging = false;
       container.classList.remove("is-dragging");
-      pos = wrapPosition(container.scrollLeft, getHalfWidth());
-      lastTime = performance.now();
+      pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
+      updateAnimation();
+    }
+
+    function onPointerEnter(event) {
+      if (event.pointerType === "mouse") {
+        isHovered = true;
+        updateAnimation();
+      }
+    }
+
+    function onPointerLeave(event) {
+      if (event.pointerType === "mouse") {
+        isHovered = false;
+        updateAnimation();
+      }
     }
 
     function onTouchStart() {
       isTouching = true;
       window.clearTimeout(touchResumeTimer);
+      updateAnimation();
     }
 
     function onTouchEnd() {
       window.clearTimeout(touchResumeTimer);
       touchResumeTimer = window.setTimeout(() => {
         isTouching = false;
-        pos = wrapPosition(container.scrollLeft, getHalfWidth());
-        lastTime = performance.now();
+        pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
+        updateAnimation();
       }, 180);
     }
 
     function onScroll() {
       if (isDragging) return;
-      const halfWidth = getHalfWidth();
-      if (halfWidth <= 0) return;
-
       const current = container.scrollLeft;
       if (Math.abs(current - pos) > 3) {
-        const wrapped = wrapPosition(current, halfWidth);
-        pos = wrapped;
-        if (Math.abs(wrapped - current) > 2) {
-          container.scrollLeft = wrapped;
-        }
+        pos = wrapMarqueePosition(current, halfWidth);
+        if (Math.abs(pos - current) > 2) container.scrollLeft = pos;
       }
     }
 
@@ -120,27 +171,48 @@ export default function useHorizontalDragScroll(
       }
     }
 
-    function onVisibilityOrPageShow() {
-      lastTime = performance.now();
+    function onResize() {
+      measure();
+      updateAnimation();
     }
 
-    frameId = requestAnimationFrame(tick);
+    const intersectionObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          isVisible = entries[0]?.isIntersecting ?? false;
+          updateAnimation();
+        }, { rootMargin: "100px" })
+      : null;
+    const resizeObserver = "ResizeObserver" in window
+      ? new ResizeObserver(onResize)
+      : null;
+
+    measure();
+    isVisible = !intersectionObserver;
+    intersectionObserver?.observe(container);
+    resizeObserver?.observe(container);
+    resizeObserver?.observe(track);
     container.addEventListener("pointerdown", onPointerDown);
+    container.addEventListener("pointerenter", onPointerEnter);
+    container.addEventListener("pointerleave", onPointerLeave);
     container.addEventListener("touchstart", onTouchStart, { passive: true });
     container.addEventListener("touchend", onTouchEnd, { passive: true });
     container.addEventListener("touchcancel", onTouchEnd, { passive: true });
     container.addEventListener("scroll", onScroll, { passive: true });
     container.addEventListener("click", onClickCapture, true);
-    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
-    window.addEventListener("pageshow", onVisibilityOrPageShow);
-    document.addEventListener("visibilitychange", onVisibilityOrPageShow);
+    if (!resizeObserver) window.addEventListener("resize", onResize);
+    updateAnimation();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopAnimation();
       window.clearTimeout(touchResumeTimer);
+      intersectionObserver?.disconnect();
+      resizeObserver?.disconnect();
       container.removeEventListener("pointerdown", onPointerDown);
+      container.removeEventListener("pointerenter", onPointerEnter);
+      container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchend", onTouchEnd);
       container.removeEventListener("touchcancel", onTouchEnd);
@@ -149,8 +221,7 @@ export default function useHorizontalDragScroll(
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("pageshow", onVisibilityOrPageShow);
-      document.removeEventListener("visibilitychange", onVisibilityOrPageShow);
+      if (!resizeObserver) window.removeEventListener("resize", onResize);
     };
   }, [ref, speed, pauseOnHover, paused]);
 }

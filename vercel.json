@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/portfolio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/technologies",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/technologies/",
+      "destination": "/index.html"
+    }
+  ]
+}

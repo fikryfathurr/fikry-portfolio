@@ -27,7 +27,11 @@ export default function useLiquidGlass() {
     }
 
     function onPointerMove(event) {
-      if (event.pointerType === "touch") return;
+      if (
+        event.pointerType === "touch" ||
+        !(event.target instanceof Element) ||
+        !event.target.closest(GLASS_SELECTOR)
+      ) return;
       latestEvent = event;
       if (!frameId) {
         frameId = requestAnimationFrame(updatePosition);
