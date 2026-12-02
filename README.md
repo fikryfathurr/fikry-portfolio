@@ -3,7 +3,7 @@
 Website portofolio pribadi yang menampilkan profil, pengalaman, pendidikan, sertifikat, teknologi, dan proyek Fikry.
 
 ## Web Preview
-https://bit.ly/fikryportfolio
+https://myportfolio-nine-omega-94.vercel.app
 
 ## Daftar Proyek
 
