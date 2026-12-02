@@ -1,9 +1,9 @@
-# Portofolio Fikry Fathurrahman
+# Portofolio Fikry
 
-Website portofolio pribadi yang menampilkan profil, pengalaman, pendidikan, sertifikat, teknologi, dan proyek Fikry Fathurrahman.
+Website portofolio pribadi yang menampilkan profil, pengalaman, pendidikan, sertifikat, teknologi, dan proyek Fikry.
 
 ## Web Preview
-https://myportfolio-seven-blond.vercel.app/
+https://bit.ly/fikryportfolio
 
 ## Daftar Proyek
 
