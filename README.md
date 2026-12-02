@@ -3,14 +3,7 @@
 Website portofolio pribadi yang menampilkan profil, pengalaman, pendidikan, sertifikat, teknologi, dan proyek Fikry Fathurrahman.
 
 ## Web Preview
-
-| Halaman | URL |
-| --- | --- |
-| Portofolio utama | Belum dicantumkan |
-| Semua proyek | `/portfolio` |
-| Teknologi | `/technologies` |
-
-Kolom URL publik portofolio bisa diperbarui setelah deployment Vercel tersedia.
+https://myportfolio-seven-blond.vercel.app/
 
 ## Daftar Proyek
 
