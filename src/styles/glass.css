@@ -1548,8 +1548,8 @@ main h2 {
 
 .dialog-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: clamp(1.5rem, 5vw, 2.5rem);
+  right: clamp(1.5rem, 5vw, 2.5rem);
   display: grid;
   width: 2.4rem;
   height: 2.4rem;

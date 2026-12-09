@@ -101,6 +101,7 @@ export default {
     livePreview: "Open web preview",
     sourceCode: "View source code",
     descriptions: {
+      "nara-health-assistant": "A cognitive wellbeing check-in and screening app with a React frontend, FastAPI backend, and Supabase. Screening results are estimates, not medical diagnoses.",
       "laundryflow-kiosk": "LaundryFlow POS — a laundry point-of-sale and management app with a full-screen kiosk mode for desktop and Android, built with Electron, React, Vite, and SQLite.",
       "pabrik-laravel": "PabrikPro — a Laravel-based factory management system with an admin panel, inventory and production modules, and an API for mobile apps. Built in collaboration with PT CTE.",
       "media_keyframe": "A Keyframe application project for Linux, developed in collaboration with Patopo.",

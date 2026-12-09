@@ -102,7 +102,10 @@ export default function Portfolio({ showAll = false }) {
   }
 
   function closeDetails() {
-    dialogRef.current?.close();
+    if (dialogRef.current?.open) dialogRef.current.close();
+  }
+
+  function handleDialogClose() {
     setSelected(null);
     requestAnimationFrame(() => {
       const position = scrollPositionRef.current;
@@ -199,6 +202,7 @@ export default function Portfolio({ showAll = false }) {
         aria-labelledby="project-dialog-title"
         onClick={closeFromBackdrop}
         onKeyDown={handleDialogKeyDown}
+        onClose={handleDialogClose}
         onCancel={(event) => {
           event.preventDefault();
           closeDetails();
