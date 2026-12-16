@@ -42,6 +42,8 @@ export default function useHorizontalDragScroll(
     let didDrag = false;
     let startX = 0;
     let startScrollLeft = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
     let touchResumeTimer = 0;
     let frameId = 0;
     let lastTime = 0;
@@ -112,7 +114,7 @@ export default function useHorizontalDragScroll(
         container.classList.add("is-dragging");
       }
       if (didDrag) {
-        pos = wrapMarqueePosition(startScrollLeft - deltaX, halfWidth);
+        pos = Math.max(0, Math.min(halfWidth - 1, startScrollLeft - deltaX));
         container.scrollLeft = pos;
       }
     }
@@ -139,17 +141,32 @@ export default function useHorizontalDragScroll(
       }
     }
 
-    function onTouchStart() {
+    function onTouchStart(event) {
       isTouching = true;
+      touchStartX = event.touches[0]?.clientX ?? 0;
+      touchStartY = event.touches[0]?.clientY ?? 0;
       window.clearTimeout(touchResumeTimer);
       updateAnimation();
+    }
+
+    function onTouchMove(event) {
+      const touch = event.touches[0];
+      if (!touch || event.touches.length !== 1) return;
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 4) {
+        event.preventDefault();
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        container.scrollLeft = Math.max(0, Math.min(halfWidth - 1, container.scrollLeft - deltaX));
+      }
     }
 
     function onTouchEnd() {
       window.clearTimeout(touchResumeTimer);
       touchResumeTimer = window.setTimeout(() => {
         isTouching = false;
-        pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
+      pos = Math.max(0, Math.min(halfWidth - 1, container.scrollLeft));
         updateAnimation();
       }, 180);
     }
@@ -195,6 +212,7 @@ export default function useHorizontalDragScroll(
     container.addEventListener("pointerenter", onPointerEnter);
     container.addEventListener("pointerleave", onPointerLeave);
     container.addEventListener("touchstart", onTouchStart, { passive: true });
+    container.addEventListener("touchmove", onTouchMove, { passive: false });
     container.addEventListener("touchend", onTouchEnd, { passive: true });
     container.addEventListener("touchcancel", onTouchEnd, { passive: true });
     container.addEventListener("scroll", onScroll, { passive: true });
@@ -214,6 +232,7 @@ export default function useHorizontalDragScroll(
       container.removeEventListener("pointerenter", onPointerEnter);
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("touchstart", onTouchStart);
+      container.removeEventListener("touchmove", onTouchMove);
       container.removeEventListener("touchend", onTouchEnd);
       container.removeEventListener("touchcancel", onTouchEnd);
       container.removeEventListener("scroll", onScroll);
