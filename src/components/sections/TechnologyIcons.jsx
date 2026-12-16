@@ -29,7 +29,7 @@ const icons = {
 
 export default function TechnologyIcons({ items, label, showLabel, standalone = false }) {
   const marqueeRef = useRef(null);
-  useHorizontalDragScroll(marqueeRef, { speed: 40, pauseOnHover: false });
+  useHorizontalDragScroll(marqueeRef, { speed: 64, pauseOnHover: false });
 
   if (!standalone) {
     return (
@@ -46,12 +46,12 @@ export default function TechnologyIcons({ items, label, showLabel, standalone = 
     <div className="technology-stack technology-stack-standalone">
       <div className="technology-marquee" id="technology-icons" ref={marqueeRef} role="group" aria-label={label}>
         <div className="technology-marquee-track">
-          {[false, true].map((isDuplicate) => (
+          {[0, 1, 2].map((copyIndex) => (
             <ul
               className="technology-icons"
-              key={isDuplicate ? "duplicate" : "original"}
-              aria-hidden={isDuplicate || undefined}
-              inert={isDuplicate ? "" : undefined}
+              key={`copy-${copyIndex}`}
+              aria-hidden={copyIndex !== 1 || undefined}
+              inert={copyIndex !== 1 ? "" : undefined}
             >
               {items.map((name) => (
                 <li className="technology-item" key={name} title={name}>

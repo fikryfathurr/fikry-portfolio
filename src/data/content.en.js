@@ -103,7 +103,6 @@ export default {
     sourceCode: "View source code",
     descriptions: {
       "nara-landing-web": "A landing page and download portal for NARA, a cognitive health companion app. Built with React, TypeScript, Vite, and Tailwind CSS, with setup guidance, FAQs, and Indonesian and English support.",
-      "nara-health-assistant": "A cognitive wellbeing check-in and screening app with a React frontend, FastAPI backend, and Supabase. Screening results are estimates, not medical diagnoses.",
       "laundryflow-kiosk": "LaundryFlow POS — a laundry point-of-sale and management app with a full-screen kiosk mode for desktop and Android, built with Electron, React, Vite, and SQLite.",
       "pabrik-laravel": "PabrikPro — a Laravel-based factory management system with an admin panel, inventory and production modules, and an API for mobile apps. Built in collaboration with PT CTE.",
       "media_keyframe": "A Keyframe application project for Linux, developed in collaboration with Patopo.",
@@ -154,10 +153,10 @@ export default {
         "Collaborated on the Keyframe project for Linux.",
         "Collaborated on development of the Downloader-Kitsu utility.",
       ]],
-      ["Personal project", "Nara Health Assistant — wellbeing screening app", "Independently developed", null, "/images/projects/nara-intro.png", [
-        "Designed and built Nara Health Assistant as a personal application.",
-        "Developed the React frontend, FastAPI backend, and Supabase integration.",
-        "Created cognitive wellbeing check-in and screening features; results are estimates, not medical diagnoses.",
+      ["Personal project", "NARA Landing Page — cognitive health app portal", "Independently developed", null, "/images/projects/nara-landing-web.png", [
+        "Designed and developed the NARA landing page and download portal.",
+        "Built the interface with React, TypeScript, Vite, and Tailwind CSS.",
+        "Added setup guidance, FAQs, and Indonesian and English language support.",
       ]],
       ["Freelance project", "BengkelML website and service calculator", "Freelance", null, "/images/projects/bengkelml-web.jpg", [
         "Worked on the BengkelML website as a freelance project.",

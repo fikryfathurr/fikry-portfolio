@@ -103,7 +103,6 @@ export default {
     sourceCode: "Lihat source code",
     descriptions: {
       "nara-landing-web": "Landing page dan portal unduhan NARA, aplikasi pendamping kesehatan kognitif. Dibuat dengan React, TypeScript, Vite, dan Tailwind CSS; dilengkapi panduan, FAQ, serta dukungan bahasa Indonesia dan Inggris.",
-      "nara-health-assistant": "Aplikasi check-in dan skrining kesejahteraan kognitif dengan frontend React, backend FastAPI, dan Supabase. Hasil skrining merupakan estimasi, bukan diagnosis medis.",
       "laundryflow-kiosk": "LaundryFlow POS — aplikasi kasir dan manajemen laundry dalam mode kiosk fullscreen untuk desktop dan Android, dibangun dengan Electron, React, Vite, dan SQLite.",
       "pabrik-laravel": "PabrikPro — sistem manajemen pabrik berbasis Laravel dengan panel admin, modul inventori dan produksi, serta API untuk aplikasi mobile. Dikerjakan bersama PT CTE.",
       "media_keyframe": "Proyek aplikasi Keyframe untuk Linux, dikembangkan dalam kolaborasi bersama Patopo.",
@@ -154,10 +153,10 @@ export default {
         "Berkolaborasi dalam pengembangan proyek Keyframe untuk Linux.",
         "Berkolaborasi dalam pengembangan utilitas Downloader-Kitsu.",
       ]],
-      ["Proyek pribadi", "Nara Health Assistant — aplikasi skrining kesejahteraan", "Dikembangkan secara mandiri", null, "/images/projects/nara-intro.png", [
-        "Merancang dan mengembangkan Nara Health Assistant sebagai aplikasi pribadi.",
-        "Membangun frontend React, backend FastAPI, dan integrasi Supabase.",
-        "Mengembangkan fitur check-in dan skrining kesejahteraan kognitif; hasilnya merupakan estimasi, bukan diagnosis medis.",
+      ["Proyek pribadi", "Landing Page NARA — portal aplikasi kesehatan kognitif", "Dikembangkan secara mandiri", null, "/images/projects/nara-landing-web.png", [
+        "Merancang dan mengembangkan landing page serta portal unduhan NARA.",
+        "Membangun antarmuka dengan React, TypeScript, Vite, dan Tailwind CSS.",
+        "Menambahkan panduan setup, FAQ, serta dukungan bahasa Indonesia dan Inggris.",
       ]],
       ["Proyek freelance", "Website dan kalkulator layanan BengkelML", "Freelance", null, "/images/projects/bengkelml-web.jpg", [
         "Mengerjakan pengembangan website BengkelML secara freelance.",

@@ -86,7 +86,7 @@ export default function Portfolio({ showAll = false }) {
   const returnFocusRef = useRef(null);
   const scrollPositionRef = useRef(null);
   useHorizontalDragScroll(marqueeRef, {
-    speed: 44,
+    speed: 68,
     paused: Boolean(selected),
   });
 

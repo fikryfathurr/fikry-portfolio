@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   getMarqueeSpeed,
+  getMarqueeLoopWidth,
   shouldRunMarqueeAnimation,
   wrapMarqueePosition,
 } from "../src/hooks/useHorizontalDragScroll.js";
@@ -33,5 +34,11 @@ describe("marquee position", () => {
   it("keeps marquee moving more slowly for reduced-motion preference", () => {
     expect(getMarqueeSpeed(40, true)).toBe(22);
     expect(getMarqueeSpeed(40, false)).toBe(40);
+  });
+
+  it("calculates the loop width from the number of repeated groups", () => {
+    expect(getMarqueeLoopWidth(1500, 3)).toBe(500);
+    expect(getMarqueeLoopWidth(1000, 2)).toBe(500);
+    expect(getMarqueeLoopWidth(1000, 0)).toBe(0);
   });
 });

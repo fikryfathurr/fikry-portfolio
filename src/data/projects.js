@@ -4,7 +4,6 @@ export const githubRepositoriesUrl = `${githubProfileUrl}?tab=repositories`;
 
 export const projects = [
   { name: "nara-landing-web", language: "TypeScript", featured: true, homepage: "https://nara-landing-web.vercel.app", preview: { image: "/images/projects/nara-landing-web.png", illustrative: false } },
-  { name: "nara-health-assistant", language: "JavaScript", featured: true, preview: { image: "/images/projects/nara-health-assistant.png", illustrative: false } },
   { name: "laundryflow-kiosk", language: "JavaScript", featured: true, preview: { image: "/images/projects/laundryflow-kiosk.png", illustrative: false } },
   { name: "pabrik-laravel", language: "Blade", featured: true, homepage: "", preview: { image: "/images/projects/pabrik-dashboard.jpeg", illustrative: false } },
   { name: "media_keyframe", language: "Python", featured: true, preview: { image: "/images/projects/keyframe-linux.svg", illustrative: true } },

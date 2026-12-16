@@ -674,6 +674,8 @@ main h2 {
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+  contain: layout paint;
 }
 
 .technology-marquee::-webkit-scrollbar,
@@ -961,6 +963,7 @@ main h2 {
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y pinch-zoom;
+  contain: layout paint;
 }
 
 .project-marquee-track {
@@ -1250,6 +1253,15 @@ main h2 {
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+  contain: layout paint;
+}
+
+.technology-marquee-track,
+.project-marquee-track,
+.collaboration-marquee-track {
+  will-change: scroll-position;
+  transform: translateZ(0);
 }
 
 .collaboration-marquee-track {

@@ -19,6 +19,11 @@ export function getMarqueeSpeed(speed, reducedMotion) {
   return reducedMotion ? speed * 0.55 : speed;
 }
 
+export function getMarqueeLoopWidth(trackWidth, groupCount) {
+  if (trackWidth <= 0 || groupCount <= 0) return 0;
+  return trackWidth / groupCount;
+}
+
 export default function useHorizontalDragScroll(
   ref,
   { speed = 44, pauseOnHover = false, paused = false } = {},
@@ -50,7 +55,7 @@ export default function useHorizontalDragScroll(
     let lastTime = 0;
 
     function measure() {
-      loopWidth = track.scrollWidth / 3;
+      loopWidth = getMarqueeLoopWidth(track.scrollWidth, track.children.length);
       viewportWidth = container.clientWidth;
       if (container.scrollLeft < loopWidth) container.scrollLeft = loopWidth;
       pos = container.scrollLeft;

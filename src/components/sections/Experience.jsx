@@ -36,12 +36,12 @@ function ProjectCardMarquee({ items, label, detailsButton, marqueeRef, onOpenDet
   return (
     <div className="collaboration-marquee" ref={marqueeRef} role="group" aria-label={label}>
       <div className="collaboration-marquee-track">
-        {[false, true].map((isDuplicate) => (
+        {[0, 1, 2].map((copyIndex) => (
           <div
             className="collaboration-marquee-group"
-            key={isDuplicate ? "duplicate" : "original"}
-            aria-hidden={isDuplicate || undefined}
-            inert={isDuplicate ? "" : undefined}
+            key={`copy-${copyIndex}`}
+            aria-hidden={copyIndex !== 1 || undefined}
+            inert={copyIndex !== 1 ? "" : undefined}
           >
             {items.map(([when, title, organization, , image, details]) => (
               <button
@@ -77,8 +77,8 @@ export default function Experience() {
   const scrollPositionRef = useRef(null);
   const [selected, setSelected] = useState(null);
   useHorizontalDragScroll(marqueeRef, {
-    speed: 40,
-    pauseOnHover: true,
+    speed: 62,
+    pauseOnHover: false,
     paused: Boolean(selected),
   });
 
