@@ -9,6 +9,8 @@ html {
   scroll-padding-top: 5.5rem;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -949,6 +951,7 @@ main h2 {
 
 .project-marquee {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   padding: .5rem 0 1.25rem;
@@ -957,6 +960,7 @@ main h2 {
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
 }
 
 .project-marquee-track {
