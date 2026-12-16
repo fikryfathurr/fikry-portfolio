@@ -1924,14 +1924,35 @@ main h2 {
 
 @media (max-width: 54rem) {
   .site-nav {
-    padding-left: 1rem;
+    gap: .35rem;
+    padding: .4rem .45rem .4rem .85rem;
   }
 
   .menu-toggle {
     display: flex;
+    order: 3;
+    flex: 0 0 auto;
+  }
+
+  .nav-controls {
+    order: 2;
+    margin-left: auto;
   }
 
   .nav-panel {
+    order: 4;
+  }
+
+  .wordmark {
+    order: 1;
+  }
+
+  .nav-panel {
+    position: static;
+    display: contents;
+  }
+
+  .nav-links {
     position: absolute;
     top: calc(100% + .55rem);
     right: 0;
@@ -1939,7 +1960,7 @@ main h2 {
     display: flex;
     align-items: stretch;
     flex-direction: column;
-    padding: 0 .75rem;
+    padding: .75rem;
     border: 1px solid var(--line);
     border-radius: 1.5rem;
     background: linear-gradient(135deg, var(--glass-1), var(--glass-2));
@@ -1952,14 +1973,13 @@ main h2 {
     transform: translateY(-.45rem) scale(.98);
     transform-origin: top center;
     transition: max-height .38s cubic-bezier(.2, .75, .25, 1), opacity .22s ease,
-      transform .32s cubic-bezier(.2, .75, .25, 1), padding .32s ease, visibility .38s;
+      transform .32s cubic-bezier(.2, .75, .25, 1), visibility .38s;
   }
 
-  .nav-panel.open {
+  .nav-panel.open .nav-links {
     visibility: visible;
     opacity: 1;
     max-height: 24rem;
-    padding: .75rem;
     transform: translateY(0) scale(1);
   }
 
@@ -1974,13 +1994,24 @@ main h2 {
   }
 
   .nav-controls {
-    justify-content: space-between;
-    margin-top: .5rem;
-    padding-inline: .25rem;
+    flex: 0 0 auto;
+    gap: .3rem;
+    margin-left: auto;
   }
 
   .theme-toggle span {
-    display: inline;
+    display: none;
+  }
+
+  .language-toggle button {
+    min-width: 2.2rem;
+    padding: .35rem .45rem;
+  }
+
+  .theme-toggle {
+    min-width: 2.35rem;
+    justify-content: center;
+    padding: .35rem .55rem;
   }
 
   .hero-grid {

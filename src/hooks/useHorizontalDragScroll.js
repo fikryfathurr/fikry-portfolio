@@ -32,7 +32,7 @@ export default function useHorizontalDragScroll(
 
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let halfWidth = 0;
+    let loopWidth = 0;
     let viewportWidth = 0;
     let pos = 0;
     let isVisible = false;
@@ -44,14 +44,16 @@ export default function useHorizontalDragScroll(
     let startScrollLeft = 0;
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchScrollLeft = 0;
     let touchResumeTimer = 0;
     let frameId = 0;
     let lastTime = 0;
 
     function measure() {
-      halfWidth = track.scrollWidth / 2;
+      loopWidth = track.scrollWidth / 3;
       viewportWidth = container.clientWidth;
-      pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
+      if (container.scrollLeft < loopWidth) container.scrollLeft = loopWidth;
+      pos = container.scrollLeft;
     }
 
     function canAnimate() {
@@ -62,7 +64,7 @@ export default function useHorizontalDragScroll(
           isDragging ||
           isTouching ||
           (pauseOnHover && canHover && isHovered),
-        canScroll: halfWidth > viewportWidth,
+        canScroll: loopWidth > viewportWidth,
       });
     }
 
@@ -78,11 +80,12 @@ export default function useHorizontalDragScroll(
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      pos = wrapMarqueePosition(
-        pos + getMarqueeSpeed(speed, reducedMotion.matches) * dt,
-        halfWidth,
+      pos = loopWidth + wrapMarqueePosition(
+        pos - loopWidth + getMarqueeSpeed(speed, reducedMotion.matches) * dt,
+        loopWidth,
       );
       container.scrollLeft = pos;
+      normalizeLoopPosition();
       frameId = requestAnimationFrame(tick);
     }
 
@@ -114,8 +117,9 @@ export default function useHorizontalDragScroll(
         container.classList.add("is-dragging");
       }
       if (didDrag) {
-        pos = Math.max(0, Math.min(halfWidth - 1, startScrollLeft - deltaX));
+        pos = startScrollLeft - deltaX;
         container.scrollLeft = pos;
+        normalizeLoopPosition();
       }
     }
 
@@ -123,7 +127,8 @@ export default function useHorizontalDragScroll(
       if (!isDragging) return;
       isDragging = false;
       container.classList.remove("is-dragging");
-      pos = wrapMarqueePosition(container.scrollLeft, halfWidth);
+      normalizeLoopPosition();
+      pos = container.scrollLeft;
       updateAnimation();
     }
 
@@ -145,6 +150,8 @@ export default function useHorizontalDragScroll(
       isTouching = true;
       touchStartX = event.touches[0]?.clientX ?? 0;
       touchStartY = event.touches[0]?.clientY ?? 0;
+      normalizeLoopPosition();
+      touchScrollLeft = container.scrollLeft;
       window.clearTimeout(touchResumeTimer);
       updateAnimation();
     }
@@ -156,9 +163,9 @@ export default function useHorizontalDragScroll(
       const deltaY = touch.clientY - touchStartY;
       if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 4) {
         event.preventDefault();
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-        container.scrollLeft = Math.max(0, Math.min(halfWidth - 1, container.scrollLeft - deltaX));
+        pos = touchScrollLeft - deltaX;
+        container.scrollLeft = pos;
+        normalizeLoopPosition();
       }
     }
 
@@ -166,7 +173,8 @@ export default function useHorizontalDragScroll(
       window.clearTimeout(touchResumeTimer);
       touchResumeTimer = window.setTimeout(() => {
         isTouching = false;
-      pos = Math.max(0, Math.min(halfWidth - 1, container.scrollLeft));
+        normalizeLoopPosition();
+        pos = container.scrollLeft;
         updateAnimation();
       }, 180);
     }
@@ -175,8 +183,8 @@ export default function useHorizontalDragScroll(
       if (isDragging) return;
       const current = container.scrollLeft;
       if (Math.abs(current - pos) > 3) {
-        pos = wrapMarqueePosition(current, halfWidth);
-        if (Math.abs(pos - current) > 2) container.scrollLeft = pos;
+        pos = current;
+        normalizeLoopPosition();
       }
     }
 
@@ -186,6 +194,15 @@ export default function useHorizontalDragScroll(
         event.stopPropagation();
         didDrag = false;
       }
+    }
+
+    function normalizeLoopPosition() {
+      if (!loopWidth) return;
+      const lowerBound = loopWidth;
+      const upperBound = loopWidth * 2;
+      if (container.scrollLeft < lowerBound) container.scrollLeft += loopWidth;
+      else if (container.scrollLeft >= upperBound) container.scrollLeft -= loopWidth;
+      pos = container.scrollLeft;
     }
 
     function onResize() {

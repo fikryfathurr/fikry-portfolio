@@ -175,12 +175,12 @@ export default function Portfolio({ showAll = false }) {
       {!showAll && visibleProjects.length > 0 && (
         <div className="project-marquee reveal" ref={marqueeRef} role="group" aria-label={portfolio.title}>
           <div className="project-marquee-track">
-            {[false, true].map((isDuplicate) => (
+            {[0, 1, 2].map((copyIndex) => (
               <div
                 className="project-marquee-group"
-                key={isDuplicate ? "duplicate" : "original"}
-                aria-hidden={isDuplicate || undefined}
-                inert={isDuplicate ? "" : undefined}
+                key={`copy-${copyIndex}`}
+                aria-hidden={copyIndex !== 1 || undefined}
+                inert={copyIndex !== 1 ? "" : undefined}
               >
                 {visibleProjects.map((project, index) => (
                   <ProjectCard
