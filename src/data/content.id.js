@@ -102,6 +102,7 @@ export default {
     livePreview: "Buka web preview",
     sourceCode: "Lihat source code",
     descriptions: {
+      "nara-landing-web": "Landing page dan portal unduhan NARA, aplikasi pendamping kesehatan kognitif. Dibuat dengan React, TypeScript, Vite, dan Tailwind CSS; dilengkapi panduan, FAQ, serta dukungan bahasa Indonesia dan Inggris.",
       "nara-health-assistant": "Aplikasi check-in dan skrining kesejahteraan kognitif dengan frontend React, backend FastAPI, dan Supabase. Hasil skrining merupakan estimasi, bukan diagnosis medis.",
       "laundryflow-kiosk": "LaundryFlow POS — aplikasi kasir dan manajemen laundry dalam mode kiosk fullscreen untuk desktop dan Android, dibangun dengan Electron, React, Vite, dan SQLite.",
       "pabrik-laravel": "PabrikPro — sistem manajemen pabrik berbasis Laravel dengan panel admin, modul inventori dan produksi, serta API untuk aplikasi mobile. Dikerjakan bersama PT CTE.",
