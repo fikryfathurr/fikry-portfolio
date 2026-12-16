@@ -85,7 +85,6 @@ export default function useHorizontalDragScroll(
         loopWidth,
       );
       container.scrollLeft = pos;
-      normalizeLoopPosition();
       frameId = requestAnimationFrame(tick);
     }
 
