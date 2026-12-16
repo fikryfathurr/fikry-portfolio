@@ -18,6 +18,7 @@ export default {
     name: "Fikry F",
     role: "Informatics Engineering student, IT Support, and Developer",
     tagline: "A networking background turned application developer, building web and mobile solutions with hands-on experience in IT support, administration, and student leadership.",
+    profileImageAlt: "Portrait of Fikry F wearing a black suit",
     hire: "Contact me",
     projects: "View projects",
     chips: ["B.Sc. Informatics Engineering", "ICoBAC 2025 Presenter", "Internship: Very Good"],
@@ -141,7 +142,7 @@ export default {
         "IT team: assisted with computer hardware maintenance, Wi-Fi setup, and classroom equipment such as projectors.",
       ]],
     ],
-    collaborationTitle: "Project collaborations",
+    collaborationTitle: "Personal, freelance & collaborative projects",
     collaborations: [
       ["Project collaboration", "PabrikPro application development with Laravel", "PT CTE", null, "/images/cte.png", [
         "Collaborated on the development of the PabrikPro web application using Laravel.",
@@ -151,6 +152,23 @@ export default {
       ["Project collaboration", "Keyframe Linux and Downloader-Kitsu development", "Patopo", null, "/images/patopo-studios.jpeg", [
         "Collaborated on the Keyframe project for Linux.",
         "Collaborated on development of the Downloader-Kitsu utility.",
+      ]],
+      ["Personal project", "Nara Health Assistant — wellbeing screening app", "Independently developed", null, "/images/projects/nara-intro.png", [
+        "Designed and built Nara Health Assistant as a personal application.",
+        "Developed the React frontend, FastAPI backend, and Supabase integration.",
+        "Created cognitive wellbeing check-in and screening features; results are estimates, not medical diagnoses.",
+      ]],
+      ["Freelance project", "BengkelML website and service calculator", "Freelance", null, "/images/projects/bengkelml-web.jpg", [
+        "Worked on the BengkelML website as a freelance project.",
+        "Built a service calculator to help users understand the available service options.",
+      ]],
+      ["Freelance project", "Snapbox — photobooth application", "Freelance", null, "/images/projects/snapbox-kiosk-grid.png", [
+        "Developed the Electron-based Snapbox photobooth application as a freelance project.",
+        "Created a guided flow for taking photos and selecting results.",
+      ]],
+      ["Freelance project", "LaundryFlow POS — laundry point-of-sale app", "Freelance", null, "/images/projects/laundryflow-kiosk.png", [
+        "Developed a laundry point-of-sale and management application as a freelance project.",
+        "Built a full-screen kiosk mode for desktop and Android with Electron, React, Vite, and SQLite.",
       ]],
     ],
     org: [
@@ -173,8 +191,8 @@ export default {
       ]],
     ],
     seeCertificate: "View certificate",
-    detailsButton: "View responsibilities",
-    detailsHeading: "Work details and responsibilities",
+    detailsButton: "View details",
+    detailsHeading: "Role and contribution details",
     closeDetails: "Close details",
   },
   education: {
@@ -182,7 +200,7 @@ export default {
     description: "A learning path from computer networks to informatics.",
     items: [
       ["2026 – present", "B.Sc. in Informatics Engineering", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg"],
-      ["2023 – 2026", "Diploma 3 in Informatics Engineering", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg"],
+      ["2023 – 2026", "Diploma 3 in Informatics Engineering", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg", "Graduation GPA: 3.85 / 4.00"],
       ["2020 – 2023", "Computer and Network Engineering", "SMK Pekerjaan Umum Negeri Bandung (vocational high school)", "/images/smk-pu.jpeg"],
     ],
   },
@@ -211,5 +229,46 @@ export default {
     github: "View GitHub",
     socialLabel: "Social links",
   },
-  footer: { location: "Bandung, Indonesia.", backTop: "Back to top" },
+  footer: {
+    intro: "I build web and mobile applications, with experience in IT support and software development.",
+    socialLabel: "Social links",
+    socialLabels: { github: "GitHub", email: "Email", instagram: "Instagram" },
+    groups: [
+      {
+        title: "Expertise",
+        links: [
+          ["Web & mobile", "/#about"],
+          ["IT support", "/#experience"],
+          ["Linux & networking", "/#about"],
+        ],
+      },
+      {
+        title: "About",
+        links: [
+          ["About me", "/#about"],
+          ["Experience", "/#experience"],
+          ["Education", "/#education"],
+          ["Certificates", "/#certificates"],
+        ],
+      },
+      {
+        title: "Contact",
+        links: [
+          ["Email me", "mailto:fikryfathurr203@gmail.com"],
+          ["Instagram", "https://www.instagram.com/f.ily__/", true],
+          ["GitHub", "https://github.com/fikryfathurr", true],
+        ],
+      },
+      {
+        title: "Explore",
+        links: [
+          ["All projects", "/portfolio"],
+          ["Technologies", "/technologies"],
+          ["Get in touch", "/#contact"],
+        ],
+      },
+    ],
+    copyright: "All rights reserved.",
+    backTop: "Back to top",
+  },
 };

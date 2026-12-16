@@ -10,7 +10,7 @@ export default function Education() {
         <h2 className="reveal">{education.title}</h2>
         <p className="section-description reveal">{education.description}</p>
         <div className="timeline education-timeline">
-          {education.items.map(([when, title, organization, logo]) => (
+          {education.items.map(([when, title, organization, logo, detail]) => (
             <GlassCard as="article" className="timeline-card reveal" key={when}>
               {logo
                 ? <img className="timeline-logo" src={logo} alt="" loading="lazy" decoding="async" />
@@ -19,6 +19,7 @@ export default function Education() {
                 <span className="timeline-date">{when}</span>
                 <h4>{title}</h4>
                 <p>{organization}</p>
+                {detail && <p className="education-detail">{detail}</p>}
               </div>
             </GlassCard>
           ))}

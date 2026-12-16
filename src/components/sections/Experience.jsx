@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import useHorizontalDragScroll from "../../hooks/useHorizontalDragScroll.js";
 import GlassCard from "../ui/GlassCard.jsx";
 
 function Timeline({ items, seeCertificate, detailsButton, onOpenDetails }) {
@@ -31,13 +32,55 @@ function Timeline({ items, seeCertificate, detailsButton, onOpenDetails }) {
   );
 }
 
+function ProjectCardMarquee({ items, label, detailsButton, marqueeRef, onOpenDetails }) {
+  return (
+    <div className="collaboration-marquee" ref={marqueeRef} role="group" aria-label={label}>
+      <div className="collaboration-marquee-track">
+        {[false, true].map((isDuplicate) => (
+          <div
+            className="collaboration-marquee-group"
+            key={isDuplicate ? "duplicate" : "original"}
+            aria-hidden={isDuplicate || undefined}
+            inert={isDuplicate ? "" : undefined}
+          >
+            {items.map(([when, title, organization, , image, details]) => (
+              <button
+                className="collaboration-card"
+                type="button"
+                key={`${when}-${title}`}
+                aria-label={`${detailsButton}: ${title}`}
+                aria-haspopup="dialog"
+                onClick={() => onOpenDetails({ when, title, organization, details })}
+              >
+                {image && <img src={image} alt="" loading="lazy" decoding="async" />}
+                <span className="collaboration-card-copy">
+                  <span className="collaboration-card-type">{when}</span>
+                  <span className="collaboration-card-title">{title}</span>
+                  <span className="collaboration-card-organization">{organization}</span>
+                </span>
+                <span className="collaboration-card-open" aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Experience() {
   const { content } = useLanguage();
   const experience = content.experience;
   const dialogRef = useRef(null);
+  const marqueeRef = useRef(null);
   const returnFocusRef = useRef(null);
   const scrollPositionRef = useRef(null);
   const [selected, setSelected] = useState(null);
+  useHorizontalDragScroll(marqueeRef, {
+    speed: 40,
+    pauseOnHover: true,
+    paused: Boolean(selected),
+  });
 
   function openDetails(details) {
     returnFocusRef.current = document.activeElement;
@@ -92,16 +135,17 @@ export default function Experience() {
             />
           </div>
         </div>
-        <h3 className="section-subtitle reveal">{experience.collaborationTitle}</h3>
-        <div className="collaboration-grid">
-          <Timeline
-            items={experience.collaborations}
-            seeCertificate={experience.seeCertificate}
-            detailsButton={experience.detailsButton}
-            onOpenDetails={openDetails}
-          />
-        </div>
       </div>
+      <div className="wrap">
+        <h3 className="section-subtitle reveal">{experience.collaborationTitle}</h3>
+      </div>
+      <ProjectCardMarquee
+        items={experience.collaborations}
+        label={experience.collaborationTitle}
+        detailsButton={experience.detailsButton}
+        marqueeRef={marqueeRef}
+        onOpenDetails={openDetails}
+      />
       <dialog
         className="experience-dialog"
         ref={dialogRef}

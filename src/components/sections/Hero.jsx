@@ -28,9 +28,11 @@ export default function Hero() {
           </div>
           <div className="hero-visual">
             <GlassCard className="profile-card reveal" aria-label="Fikry F">
-              <span className="profile-monogram" aria-hidden="true">FF</span>
-              <strong>Fikry F</strong>
-              <span>Bandung, Indonesia</span>
+              <img className="profile-portrait" src="/images/profile-fikry.jpeg" alt={hero.profileImageAlt} />
+              <span className="profile-card-caption">
+                <strong>Fikry F</strong>
+                <span>Bandung, Indonesia</span>
+              </span>
             </GlassCard>
             {hero.chips.map((chip, index) => (
               <span className={`floating-chip chip-${index + 1} glass`} key={chip}>{chip}</span>

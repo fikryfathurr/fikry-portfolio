@@ -18,6 +18,7 @@ export default {
     name: "Fikry F",
     role: "Mahasiswa S1 Teknik Informatika, IT Support, dan Developer",
     tagline: "Berlatar belakang jaringan komputer, kini mengembangkan aplikasi web dan mobile. Berpengalaman dalam dukungan IT, administrasi, dan kepemimpinan organisasi mahasiswa.",
+    profileImageAlt: "Foto profil Fikry F mengenakan setelan hitam",
     hire: "Hubungi saya",
     projects: "Lihat proyek",
     chips: ["S1 Teknik Informatika", "Pemakalah ICoBAC 2025", "Magang: Sangat Baik"],
@@ -141,7 +142,7 @@ export default {
         "Tim IT: membantu maintenance hardware komputer, pemasangan Wi-Fi, dan penyiapan perangkat pembelajaran seperti infocus/proyektor.",
       ]],
     ],
-    collaborationTitle: "Kolaborasi proyek",
+    collaborationTitle: "Proyek mandiri, freelance & kolaborasi",
     collaborations: [
       ["Proyek kolaborasi", "Pengembangan aplikasi PabrikPro dengan Laravel", "PT CTE", null, "/images/cte.png", [
         "Berkolaborasi mengembangkan aplikasi web PabrikPro menggunakan Laravel.",
@@ -151,6 +152,23 @@ export default {
       ["Proyek kolaborasi", "Pengembangan Keyframe Linux dan Downloader-Kitsu", "Patopo", null, "/images/patopo-studios.jpeg", [
         "Berkolaborasi dalam pengembangan proyek Keyframe untuk Linux.",
         "Berkolaborasi dalam pengembangan utilitas Downloader-Kitsu.",
+      ]],
+      ["Proyek pribadi", "Nara Health Assistant — aplikasi skrining kesejahteraan", "Dikembangkan secara mandiri", null, "/images/projects/nara-intro.png", [
+        "Merancang dan mengembangkan Nara Health Assistant sebagai aplikasi pribadi.",
+        "Membangun frontend React, backend FastAPI, dan integrasi Supabase.",
+        "Mengembangkan fitur check-in dan skrining kesejahteraan kognitif; hasilnya merupakan estimasi, bukan diagnosis medis.",
+      ]],
+      ["Proyek freelance", "Website dan kalkulator layanan BengkelML", "Freelance", null, "/images/projects/bengkelml-web.jpg", [
+        "Mengerjakan pengembangan website BengkelML secara freelance.",
+        "Membuat kalkulator layanan untuk membantu pengguna memahami pilihan layanan yang tersedia.",
+      ]],
+      ["Proyek freelance", "Snapbox — aplikasi photobooth", "Freelance", null, "/images/projects/snapbox-kiosk-grid.png", [
+        "Mengembangkan aplikasi photobooth Snapbox berbasis Electron secara freelance.",
+        "Membuat alur yang memandu pengguna mengambil foto dan memilih hasilnya.",
+      ]],
+      ["Proyek freelance", "LaundryFlow POS — aplikasi kasir laundry", "Freelance", null, "/images/projects/laundryflow-kiosk.png", [
+        "Mengembangkan aplikasi kasir dan manajemen laundry secara freelance.",
+        "Membangun mode kiosk fullscreen untuk desktop dan Android dengan Electron, React, Vite, dan SQLite.",
       ]],
     ],
     org: [
@@ -173,8 +191,8 @@ export default {
       ]],
     ],
     seeCertificate: "Lihat sertifikat",
-    detailsButton: "Lihat rincian tugas",
-    detailsHeading: "Rincian pekerjaan dan tanggung jawab",
+    detailsButton: "Lihat rincian",
+    detailsHeading: "Rincian peran dan kontribusi",
     closeDetails: "Tutup rincian",
   },
   education: {
@@ -182,7 +200,7 @@ export default {
     description: "Perjalanan belajar dari jaringan komputer hingga informatika.",
     items: [
       ["2026 – sekarang", "S1 Teknik Informatika", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg"],
-      ["2023 – 2026", "D3 Teknik Informatika", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg"],
+      ["2023 – 2026", "D3 Teknik Informatika", "Universitas Sangga Buana YPKP Bandung", "/images/universitas-sangga-buana.jpeg", "IPK lulus: 3.85 / 4.00"],
       ["2020 – 2023", "Teknik Komputer dan Jaringan", "SMK Pekerjaan Umum Negeri Bandung", "/images/smk-pu.jpeg"],
     ],
   },
@@ -211,5 +229,46 @@ export default {
     github: "Lihat GitHub",
     socialLabel: "Tautan sosial",
   },
-  footer: { location: "Bandung, Indonesia.", backTop: "Kembali ke atas" },
+  footer: {
+    intro: "Saya membangun aplikasi web dan mobile, dengan pengalaman di IT support dan pengembangan perangkat lunak.",
+    socialLabel: "Tautan sosial",
+    socialLabels: { github: "GitHub", email: "Email", instagram: "Instagram" },
+    groups: [
+      {
+        title: "Keahlian",
+        links: [
+          ["Web & mobile", "/#about"],
+          ["IT support", "/#experience"],
+          ["Linux & jaringan", "/#about"],
+        ],
+      },
+      {
+        title: "Tentang",
+        links: [
+          ["Profil saya", "/#about"],
+          ["Pengalaman", "/#experience"],
+          ["Pendidikan", "/#education"],
+          ["Sertifikat", "/#certificates"],
+        ],
+      },
+      {
+        title: "Kontak",
+        links: [
+          ["Email saya", "mailto:fikryfathurr203@gmail.com"],
+          ["Instagram", "https://www.instagram.com/f.ily__/", true],
+          ["GitHub", "https://github.com/fikryfathurr", true],
+        ],
+      },
+      {
+        title: "Jelajahi",
+        links: [
+          ["Semua proyek", "/portfolio"],
+          ["Teknologi", "/technologies"],
+          ["Hubungi saya", "/#contact"],
+        ],
+      },
+    ],
+    copyright: "Hak cipta dilindungi.",
+    backTop: "Kembali ke atas",
+  },
 };
