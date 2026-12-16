@@ -298,6 +298,19 @@ h4 {
   height: 2px;
   border-radius: 2px;
   background: currentColor;
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1), opacity .18s ease;
+}
+
+.site-nav.menu-open .menu-toggle span:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.site-nav.menu-open .menu-toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.site-nav.menu-open .menu-toggle span:last-child {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .menu-scrim {
@@ -305,8 +318,16 @@ h4 {
   z-index: 55;
   inset: 0;
   border: 0;
+  visibility: hidden;
+  opacity: 0;
   background: rgba(5, 10, 20, .4);
   backdrop-filter: blur(8px);
+  transition: opacity .28s ease, visibility .28s;
+}
+
+.menu-scrim.open {
+  visibility: visible;
+  opacity: 1;
 }
 
 .hero-section {
@@ -446,10 +467,58 @@ h4 {
   display: block;
   width: min(15.5rem, 70vw);
   aspect-ratio: 3 / 4;
-  overflow: hidden;
   padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
   color: #fff;
   text-align: left;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.profile-card:focus-visible {
+  border-radius: 2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-card:hover .profile-card-face {
+    border-color: rgba(255, 255, 255, .42);
+    box-shadow: 0 26px 54px -18px rgba(5, 10, 24, .78);
+  }
+}
+
+.profile-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.profile-card-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 2rem;
+  background: #0d1528;
+  box-shadow: 0 20px 44px -18px rgba(5, 10, 24, .65);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.profile-card-front {
+  transform: rotateY(0deg);
+}
+
+.profile-card-back {
+  transform: rotateY(180deg);
 }
 
 .profile-portrait {
@@ -463,13 +532,18 @@ h4 {
 
 .profile-card-caption {
   position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  left: 1.25rem;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: grid;
   gap: .15rem;
-  padding-top: 3rem;
-  background: linear-gradient(transparent, rgba(5, 9, 24, .82));
+  padding: 3rem 1.25rem 1.25rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(5, 9, 24, .12) 35%,
+    rgba(5, 9, 24, .58) 100%
+  );
 }
 
 .profile-card-caption strong {
@@ -1858,19 +1932,31 @@ main h2 {
     top: calc(100% + .55rem);
     right: 0;
     left: 0;
-    display: none;
+    display: flex;
     align-items: stretch;
     flex-direction: column;
-    padding: .75rem;
+    padding: 0 .75rem;
     border: 1px solid var(--line);
     border-radius: 1.5rem;
     background: linear-gradient(135deg, var(--glass-1), var(--glass-2));
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(10px) saturate(130%);
+    visibility: hidden;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(-.45rem) scale(.98);
+    transform-origin: top center;
+    transition: max-height .38s cubic-bezier(.2, .75, .25, 1), opacity .22s ease,
+      transform .32s cubic-bezier(.2, .75, .25, 1), padding .32s ease, visibility .38s;
   }
 
   .nav-panel.open {
-    display: flex;
+    visibility: visible;
+    opacity: 1;
+    max-height: 24rem;
+    padding: .75rem;
+    transform: translateY(0) scale(1);
   }
 
   .nav-links {
@@ -1988,7 +2074,7 @@ main h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.technology-marquee-track):not(.project-marquee-track):not(.collaboration-marquee-track),
+  *:not(.technology-marquee-track):not(.project-marquee-track):not(.collaboration-marquee-track):not(.profile-card-inner),
   *::before,
   *::after {
     scroll-behavior: auto !important;

@@ -26,8 +26,8 @@ export default function Navbar() {
 
   return (
     <>
-      {menuOpen && <button className="menu-scrim" aria-label="Close navigation" onClick={closeMenu} />}
-      <GlassCard as="header" className="site-nav">
+      <button className={`menu-scrim${menuOpen ? " open" : ""}`} aria-label="Close navigation" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} aria-hidden={!menuOpen} />
+      <GlassCard as="header" className={`site-nav${menuOpen ? " menu-open" : ""}`}>
         <a className="wordmark" href="#home" onClick={closeMenu}>fikry<span>.</span></a>
         <button
           className="menu-toggle"
